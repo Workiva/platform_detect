@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        sdk: [ 3.13.0, stable ]
+        sdk: [ 3.13.5, stable ]
     steps:
       - uses: actions/checkout@v2
       - uses: dart-lang/setup-dart@v1
@@ -30,7 +30,7 @@ jobs:
       - name: Run tests
         run: dart test
       - uses: anchore/sbom-action@v0
-        if: ${{ matrix.sdk == '3.13.0' }}
+        if: ${{ matrix.sdk == '3.13.5' }}
         with:
           path: ./
           format: cyclonedx-json
