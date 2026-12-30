@@ -70,9 +70,9 @@ TestNavigator testChrome({
 }
 
 TestNavigator testChromeEdge() => testChrome(
-      userAgent: chromeEdgeUserAgentTestString,
-      appVersion: chromeEdgeAppVersionTestString,
-    );
+  userAgent: chromeEdgeUserAgentTestString,
+  appVersion: chromeEdgeAppVersionTestString,
+);
 
 TestNavigator testChromeless({
   String userAgent = chromelessUserAgentTestString,
@@ -114,9 +114,9 @@ TestNavigator testInternetExplorer({
 }
 
 TestNavigator testInternetExplorerEdge() => testInternetExplorer(
-      userAgent: ieEdgeUserAgentTestString,
-      appVersion: ieEdgeAppVersionTestString,
-    );
+  userAgent: ieEdgeUserAgentTestString,
+  appVersion: ieEdgeAppVersionTestString,
+);
 
 TestNavigator testSafari({
   String userAgent = safariUserAgentTestString,

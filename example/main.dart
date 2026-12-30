@@ -1,6 +1,7 @@
 // ignore_for_file: invalid_use_of_visible_for_testing_member, cast_nullable_to_non_nullable
 
 import 'dart:html';
+
 import 'package:platform_detect/platform_detect.dart';
 import 'package:platform_detect/src/decorator.dart';
 
@@ -44,8 +45,8 @@ void main() {
 
 void _parseCurrentBrowser() {
   document.querySelector('#$currentBrowserId')!.text = browser.name;
-  document.querySelector('#$currentBrowserVersionId')!.text =
-      browser.version.toString();
+  document.querySelector('#$currentBrowserVersionId')!.text = browser.version
+      .toString();
   document.querySelector('#$currentOsId')!.text = operatingSystem.name;
   document.querySelector('#$currentVendorId')!.text = window.navigator.vendor;
   document.querySelector('#$currentAppVersionId')!.text =
@@ -109,8 +110,9 @@ void _parseDecoratorValues() {
       .where((classStr) => classStr.contains(browserClassPrefix))
       .join(' ');
 
-  String featureDecorators =
-      getFeatureSupportClasses(defaultFeatureCssClassDecorators);
+  String featureDecorators = getFeatureSupportClasses(
+    defaultFeatureCssClassDecorators,
+  );
 
   querySelector('#$currentOsId-decorators')!.text = osDecorators;
   querySelector('#$currentBrowserId-decorators')!.text = browserDecorators;

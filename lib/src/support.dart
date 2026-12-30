@@ -58,14 +58,17 @@ class Feature {
   /// - https://www.chromestatus.com/feature/4764225348042752
   /// - https://github.com/dart-lang/sdk/commit/3a7101e16b48b67fc0a832444b06e79a169bce86
   static final Feature touchEvents = Feature(
-      'touch',
-      window.navigator.maxTouchPoints != null
-          ? window.navigator.maxTouchPoints! > 0
-          : TouchEvent.supported);
+    'touch',
+    window.navigator.maxTouchPoints != null
+        ? window.navigator.maxTouchPoints! > 0
+        : TouchEvent.supported,
+  );
 
   /// Whether the internet explorer browser supports touch events.
   ///
   /// Related: [touchEvents]
-  static final Feature msTouchEvents = Feature('mstouch',
-      browser.isInternetExplorer && (window.navigator.maxTouchPoints ?? 0) > 1);
+  static final Feature msTouchEvents = Feature(
+    'mstouch',
+    browser.isInternetExplorer && (window.navigator.maxTouchPoints ?? 0) > 1,
+  );
 }

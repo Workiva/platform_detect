@@ -66,12 +66,13 @@ const int decoratedNextVersionCount = 2;
 String getBrowserVersionClasses() {
   var majorVersion = browser.version.major;
   var classes = [
-    browserClassPrefix + browserClassName + majorVersion.toString()
+    browserClassPrefix + browserClassName + majorVersion.toString(),
   ];
 
   for (var i = nextVersion; i < nextVersion + decoratedNextVersionCount; i++) {
-    classes
-        .add('$browserClassPrefix$versionRangeClassPrefix$browserClassName$i');
+    classes.add(
+      '$browserClassPrefix$versionRangeClassPrefix$browserClassName$i',
+    );
   }
 
   return listToClassNameString(classes);
@@ -80,9 +81,11 @@ String getBrowserVersionClasses() {
 /// Utility fn that returns the CSS classes that are analogous to the provided list of [features].
 @visibleForTesting
 String getFeatureSupportClasses(Iterable<Feature> features) {
-  var classes = features.map((feature) => feature.isSupported
-      ? feature.name
-      : '$featureSupportNegationClassPrefix${feature.name}');
+  var classes = features.map(
+    (feature) => feature.isSupported
+        ? feature.name
+        : '$featureSupportNegationClassPrefix${feature.name}',
+  );
 
   return listToClassNameString(classes.toList());
 }
@@ -111,10 +114,11 @@ bool nodeHasBeenDecorated(Element rootNode) =>
 ///
 /// If you do not want [defaultFeatureCssClassDecorators] to be used,
 /// set [includeDefaults] to `false`.
-String getPlatformClasses(
-    {List<Feature>? features,
-    bool includeDefaults = true,
-    List<String> existingClasses = const []}) {
+String getPlatformClasses({
+  List<Feature>? features,
+  bool includeDefaults = true,
+  List<String> existingClasses = const [],
+}) {
   var allFeatures = Set<Feature>.from(features ?? []);
 
   if (includeDefaults) allFeatures.addAll(defaultFeatureCssClassDecorators);
@@ -136,20 +140,22 @@ String getPlatformClasses(
 /// set [includeDefaults] to `false`.
 ///
 /// By default, [rootNode] is [document.documentElement].
-void decorateRootNodeWithPlatformClasses(
-    {List<Feature>? features,
-    bool includeDefaults = true,
-    Element? rootNode,
-    void Function()? callback}) {
+void decorateRootNodeWithPlatformClasses({
+  List<Feature>? features,
+  bool includeDefaults = true,
+  Element? rootNode,
+  void Function()? callback,
+}) {
   rootNode ??= document.documentElement;
 
   if (rootNode != null && !nodeHasBeenDecorated(rootNode)) {
     var existingClasses = rootNode.classes.toList();
 
     rootNode.className = getPlatformClasses(
-        features: features,
-        includeDefaults: includeDefaults,
-        existingClasses: existingClasses);
+      features: features,
+      includeDefaults: includeDefaults,
+      existingClasses: existingClasses,
+    );
 
     if (callback != null) callback();
   }

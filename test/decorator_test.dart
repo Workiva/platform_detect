@@ -26,42 +26,56 @@ void main() {
         sharedSetup();
 
         decorateRootNodeWithPlatformClasses(
-            rootNode: fakeRootNode, callback: callback);
+          rootNode: fakeRootNode,
+          callback: callback,
+        );
       });
 
       test('should only happen once', () {
         expect(calls, orderedEquals(['callback']));
 
         decorateRootNodeWithPlatformClasses(
-            rootNode: fakeRootNode, callback: callback);
+          rootNode: fakeRootNode,
+          callback: callback,
+        );
 
         expect(calls, orderedEquals(['callback']));
       });
 
       test('should identify the operating system', () {
-        expect(fakeRootNode.classes,
-            contains('os-${nameToClassName(operatingSystem.name)}'));
+        expect(
+          fakeRootNode.classes,
+          contains('os-${nameToClassName(operatingSystem.name)}'),
+        );
       });
 
       group('should identify the browser', () {
         test('', () {
-          expect(fakeRootNode.classes,
-              contains('ua-${nameToClassName(browser.name)}'));
+          expect(
+            fakeRootNode.classes,
+            contains('ua-${nameToClassName(browser.name)}'),
+          );
         });
 
         test('major version', () {
           expect(
-              fakeRootNode.classes,
-              contains(
-                  'ua-${nameToClassName(browser.name)}${browser.version.major}'));
+            fakeRootNode.classes,
+            contains(
+              'ua-${nameToClassName(browser.name)}${browser.version.major}',
+            ),
+          );
         });
 
         test('major +$decoratedNextVersionCount version range', () {
-          for (var i = nextVersion;
-              i < nextVersion + decoratedNextVersionCount;
-              i++) {
-            expect(fakeRootNode.classes,
-                contains('ua-lt-${nameToClassName(browser.name)}$i'));
+          for (
+            var i = nextVersion;
+            i < nextVersion + decoratedNextVersionCount;
+            i++
+          ) {
+            expect(
+              fakeRootNode.classes,
+              contains('ua-lt-${nameToClassName(browser.name)}$i'),
+            );
           }
         });
       });
@@ -76,18 +90,22 @@ void main() {
 
       void verifyDistinctFeatureCssClasses(List<Feature> features) {
         String allCssClasses = fakeRootNode.classes.toString();
-        List<String> featureCssClasses =
-            getFeatureSupportClasses(features).split(' ');
+        List<String> featureCssClasses = getFeatureSupportClasses(features)
+            .split(' ');
 
         for (var i = 0; i < featureCssClasses.length; i++) {
           var affirmativeClassName = features[i].name;
           var negationClassName =
               '$featureSupportNegationClassPrefix-${features[i].name}';
 
-          expect(allCssClasses.allMatches(affirmativeClassName),
-              hasLength(lessThan(2)));
-          expect(allCssClasses.allMatches(negationClassName),
-              hasLength(lessThan(2)));
+          expect(
+            allCssClasses.allMatches(affirmativeClassName),
+            hasLength(lessThan(2)),
+          );
+          expect(
+            allCssClasses.allMatches(negationClassName),
+            hasLength(lessThan(2)),
+          );
         }
       }
 
@@ -95,9 +113,15 @@ void main() {
         for (var i = 0; i < features.length; i++) {
           // 1. Ensure that its there
           expect(
-              fakeRootNode.classes,
-              contains(matches(RegExp(
-                  '($featureSupportNegationClassPrefix)*${features[i].name}'))));
+            fakeRootNode.classes,
+            contains(
+              matches(
+                RegExp(
+                  '($featureSupportNegationClassPrefix)*${features[i].name}',
+                ),
+              ),
+            ),
+          );
         }
 
         // 2. Ensure that there is only one
@@ -106,7 +130,9 @@ void main() {
 
       test('default features', () {
         decorateRootNodeWithPlatformClasses(
-            rootNode: fakeRootNode, callback: callback);
+          rootNode: fakeRootNode,
+          callback: callback,
+        );
 
         verifyFeatureCssClasses(defaultFeatureCssClassDecorators);
       });
@@ -116,78 +142,81 @@ void main() {
             // ignore: unnecessary_null_comparison
             Feature('canvas', CanvasElement().context2D != null);
         List<Feature> consumerFeaturesThatContainsNoDefaults = [
-          uniqueConsumerFeature
+          uniqueConsumerFeature,
         ];
-        List<Feature> consumerFeaturesThatMatchesDefaults =
-            List.from(defaultFeatureCssClassDecorators);
-        List<Feature> consumerFeaturesThatContainsDefaults =
-            List.from(defaultFeatureCssClassDecorators)
-              ..add(uniqueConsumerFeature);
+        List<Feature> consumerFeaturesThatMatchesDefaults = List.from(
+          defaultFeatureCssClassDecorators,
+        );
+        List<Feature> consumerFeaturesThatContainsDefaults = List.from(
+          defaultFeatureCssClassDecorators,
+        )..add(uniqueConsumerFeature);
 
-        group(
-            'when none of them are found within `defaultFeatureCssClassDecorators`',
-            () {
+        group('when none of them are found within `defaultFeatureCssClassDecorators`', () {
           test('', () {
             decorateRootNodeWithPlatformClasses(
-                features: consumerFeaturesThatContainsNoDefaults,
-                rootNode: fakeRootNode,
-                callback: callback);
+              features: consumerFeaturesThatContainsNoDefaults,
+              rootNode: fakeRootNode,
+              callback: callback,
+            );
 
-            verifyFeatureCssClasses(List.from(defaultFeatureCssClassDecorators)
-              ..addAll(consumerFeaturesThatContainsNoDefaults));
+            verifyFeatureCssClasses(
+              List.from(defaultFeatureCssClassDecorators)
+                ..addAll(consumerFeaturesThatContainsNoDefaults),
+            );
           });
 
           test('and `includeDefaults` is set to `false`', () {
             decorateRootNodeWithPlatformClasses(
-                features: consumerFeaturesThatContainsDefaults,
-                rootNode: fakeRootNode,
-                includeDefaults: false,
-                callback: callback);
+              features: consumerFeaturesThatContainsDefaults,
+              rootNode: fakeRootNode,
+              includeDefaults: false,
+              callback: callback,
+            );
 
             verifyFeatureCssClasses(consumerFeaturesThatContainsNoDefaults);
           });
         });
 
-        group(
-            'when all of them are found within `defaultFeatureCssClassDecorators`',
-            () {
+        group('when all of them are found within `defaultFeatureCssClassDecorators`', () {
           test('', () {
             decorateRootNodeWithPlatformClasses(
-                features: consumerFeaturesThatMatchesDefaults,
-                rootNode: fakeRootNode,
-                callback: callback);
+              features: consumerFeaturesThatMatchesDefaults,
+              rootNode: fakeRootNode,
+              callback: callback,
+            );
 
             verifyFeatureCssClasses(consumerFeaturesThatMatchesDefaults);
           });
 
           test('and `includeDefaults` is set to `false`', () {
             decorateRootNodeWithPlatformClasses(
-                features: consumerFeaturesThatMatchesDefaults,
-                rootNode: fakeRootNode,
-                includeDefaults: false,
-                callback: callback);
+              features: consumerFeaturesThatMatchesDefaults,
+              rootNode: fakeRootNode,
+              includeDefaults: false,
+              callback: callback,
+            );
 
             verifyFeatureCssClasses(consumerFeaturesThatMatchesDefaults);
           });
         });
 
-        group(
-            'when some of them are found within `defaultFeatureCssClassDecorators`',
-            () {
+        group('when some of them are found within `defaultFeatureCssClassDecorators`', () {
           test('', () {
             decorateRootNodeWithPlatformClasses(
-                features: consumerFeaturesThatContainsDefaults,
-                rootNode: fakeRootNode,
-                callback: callback);
+              features: consumerFeaturesThatContainsDefaults,
+              rootNode: fakeRootNode,
+              callback: callback,
+            );
 
             verifyFeatureCssClasses(consumerFeaturesThatContainsDefaults);
           });
 
           test('and `includeDefaults` is set to `false`', () {
             decorateRootNodeWithPlatformClasses(
-                features: consumerFeaturesThatContainsDefaults,
-                rootNode: fakeRootNode,
-                callback: callback);
+              features: consumerFeaturesThatContainsDefaults,
+              rootNode: fakeRootNode,
+              callback: callback,
+            );
 
             verifyFeatureCssClasses(consumerFeaturesThatContainsDefaults);
           });

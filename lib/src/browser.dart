@@ -21,18 +21,26 @@ class Browser {
 
   static Browser getCurrentBrowser() {
     return _knownBrowsers.firstWhere(
-        (browser) => navigator != null && browser._matchesNavigator(navigator!),
-        orElse: () => UnknownBrowser);
+      (browser) => navigator != null && browser._matchesNavigator(navigator!),
+      orElse: () => UnknownBrowser,
+    );
   }
 
   @visibleForTesting
   void clearVersion() => _version = null;
 
-  static Browser UnknownBrowser =
-      Browser('Unknown', (_) => false, (_) => Version(0, 0, 0));
+  static Browser UnknownBrowser = Browser(
+    'Unknown',
+    (_) => false,
+    (_) => Version(0, 0, 0),
+  );
 
-  Browser(this.name, this._matchesNavigator, this._parseVersion,
-      {this.className = ''});
+  Browser(
+    this.name,
+    this._matchesNavigator,
+    this._parseVersion, {
+    this.className = '',
+  });
 
   final String name;
 
@@ -52,7 +60,7 @@ class Browser {
     safari,
     wkWebView,
     edgeChrome,
-    chrome
+    chrome,
   ];
 
   bool get isChrome => this == chrome || this == edgeChrome;
@@ -89,8 +97,10 @@ class _Chrome extends Browser {
   static bool _isChrome(NavigatorProvider navigator) =>
       navigator.vendor.contains('Google');
 
-  static Version _getVersion(NavigatorProvider navigator,
-      {String namePrefix = 'Chrome'}) {
+  static Version _getVersion(
+    NavigatorProvider navigator, {
+    String namePrefix = 'Chrome',
+  }) {
     Match? match = RegExp(namePrefix + r"/(\d+)\.(\d+)\.(\d+)\.(\d+)")
         .firstMatch(navigator.appVersion);
     if (match != null) {
@@ -110,26 +120,29 @@ class _Chrome extends Browser {
 @internal
 class EdgeChrome extends Browser {
   EdgeChrome._()
-      : super(
-          // name should be `Edge` (essentially for logging purposes only)
-          'Edge',
-          _isEdge,
-          _getVersion,
-          // className should remain chrome since the rendering engine is the same
-          className: 'chrome',
-        );
+    : super(
+        // name should be `Edge` (essentially for logging purposes only)
+        'Edge',
+        _isEdge,
+        _getVersion,
+        // className should remain chrome since the rendering engine is the same
+        className: 'chrome',
+      );
 
   /// See: <https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent#microsoft_edge_ua_string>
   static bool _isEdge(NavigatorProvider navigator) =>
       navigator.userAgent.contains('Edg/');
 
   static Version _getVersion(NavigatorProvider navigator) =>
-      _Chrome._getVersion(Browser.navigator ?? TestNavigator(),
-          namePrefix: 'Edg');
+      _Chrome._getVersion(
+        Browser.navigator ?? TestNavigator(),
+        namePrefix: 'Edg',
+      );
 
   /// The underlying Blink rendering engine version that this version of Edge uses.
-  Version get chromeVersion => _chromeVersion ??=
-      _Chrome._getVersion(Browser.navigator ?? TestNavigator());
+  Version get chromeVersion => _chromeVersion ??= _Chrome._getVersion(
+    Browser.navigator ?? TestNavigator(),
+  );
   Version? _chromeVersion;
 }
 
@@ -188,8 +201,12 @@ class _WKWebView extends Browser {
 
 class _InternetExplorer extends Browser {
   _InternetExplorer()
-      : super('Internet Explorer', _isInternetExplorer, _getVersion,
-            className: 'ie');
+    : super(
+        'Internet Explorer',
+        _isInternetExplorer,
+        _getVersion,
+        className: 'ie',
+      );
 
   static bool _isInternetExplorer(NavigatorProvider navigator) {
     return navigator.appName.contains('Microsoft') ||
@@ -198,8 +215,8 @@ class _InternetExplorer extends Browser {
   }
 
   static Version _getVersion(NavigatorProvider navigator) {
-    Match? match =
-        RegExp(r'MSIE (\d+)\.(\d+);').firstMatch(navigator.appVersion);
+    Match? match = RegExp(r'MSIE (\d+)\.(\d+);')
+        .firstMatch(navigator.appVersion);
     if (match != null) {
       var major = int.parse(match.group(1)!);
       var minor = int.parse(match.group(2)!);
