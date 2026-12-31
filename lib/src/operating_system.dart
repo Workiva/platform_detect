@@ -20,8 +20,9 @@ class OperatingSystem {
 
   static OperatingSystem getCurrentOperatingSystem() {
     return _knownSystems.firstWhere(
-        (system) => navigator != null && system._matchesNavigator(navigator!),
-        orElse: () => UnknownOS);
+      (system) => navigator != null && system._matchesNavigator(navigator!),
+      orElse: () => UnknownOS,
+    );
   }
 
   static OperatingSystem UnknownOS = OperatingSystem('Unknown', (_) => false);
@@ -36,7 +37,7 @@ class OperatingSystem {
     mac,
     windows,
     linux,
-    unix
+    unix,
   ];
 
   bool get isLinux => this == linux;
@@ -58,12 +59,14 @@ OperatingSystem unix = OperatingSystem('Unix', (NavigatorProvider navigator) {
   return navigator.appVersion.contains('X11');
 });
 
-OperatingSystem windows =
-    OperatingSystem('Windows', (NavigatorProvider navigator) {
+OperatingSystem windows = OperatingSystem('Windows', (
+  NavigatorProvider navigator,
+) {
   return navigator.appVersion.contains('Win');
 });
 
-OperatingSystem chrome =
-    OperatingSystem('ChromeOS', (NavigatorProvider navigator) {
+OperatingSystem chrome = OperatingSystem('ChromeOS', (
+  NavigatorProvider navigator,
+) {
   return navigator.appVersion.contains('CrOS');
 });

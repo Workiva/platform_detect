@@ -4,6 +4,7 @@ import 'package:test/test.dart';
 
 import 'package:platform_detect/src/browser.dart';
 import 'package:platform_detect/src/navigator.dart';
+
 import './constants.dart';
 
 void main() {
@@ -56,11 +57,14 @@ void main() {
       browser = Browser.getCurrentBrowser();
 
       expect(browser.name, 'Edge');
-      expect([browser.isChrome, browser.isEdgeChrome], everyElement(isTrue),
-          reason:
-              'Blink-based Edge browser should be detected as both Chrome and Edge '
-              'since feature support is based on Chrome, but should identify as Edge '
-              'for logging purposes');
+      expect(
+        [browser.isChrome, browser.isEdgeChrome],
+        everyElement(isTrue),
+        reason:
+            'Blink-based Edge browser should be detected as both Chrome and Edge '
+            'since feature support is based on Chrome, but should identify as Edge '
+            'for logging purposes',
+      );
       expect(browser.isFirefox, isFalse);
       expect(browser.isSafari, isFalse);
       expect(browser.isInternetExplorer, isFalse);
@@ -145,8 +149,9 @@ void main() {
 
       test('major and minor version', () {
         Browser.navigator = testSafari(
-            userAgent: safariUserAgentWithoutPatchTestString,
-            appVersion: safariAppVersionWithoutPatchTestString);
+          userAgent: safariUserAgentWithoutPatchTestString,
+          appVersion: safariAppVersionWithoutPatchTestString,
+        );
         browser = Browser.getCurrentBrowser();
         browser.clearVersion();
 
@@ -161,8 +166,9 @@ void main() {
 
       test('only a major version', () {
         Browser.navigator = testSafari(
-            userAgent: safariUserAgentWithoutMinorTestString,
-            appVersion: safariAppVersionWithoutMinorTestString);
+          userAgent: safariUserAgentWithoutMinorTestString,
+          appVersion: safariAppVersionWithoutMinorTestString,
+        );
         browser = Browser.getCurrentBrowser();
         browser.clearVersion();
 

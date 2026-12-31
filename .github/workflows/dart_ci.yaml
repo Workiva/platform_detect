@@ -24,7 +24,7 @@ jobs:
         run: dart pub get
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
-        if: ${{ false && matrix.sdk == 'stable' }} # TODO: re-enable after formatting
+        if: ${{ matrix.sdk == 'stable' }}
       - name: Analyze project source
         run: dart analyze
       - name: Run tests

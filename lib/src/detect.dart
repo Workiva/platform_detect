@@ -24,10 +24,11 @@ import 'package:platform_detect/src/support.dart';
 ///
 /// Calling this method with no arguments will reset the library to its
 /// default behavior.
-void configurePlatformForTesting(
-    {Browser? browser,
-    OperatingSystem? operatingSystem,
-    List<Feature>? features}) {
+void configurePlatformForTesting({
+  Browser? browser,
+  OperatingSystem? operatingSystem,
+  List<Feature>? features,
+}) {
   _browser = browser;
   _operatingSystem = operatingSystem;
   _features = features;
