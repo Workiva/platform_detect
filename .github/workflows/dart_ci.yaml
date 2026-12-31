@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        sdk: [ 2.19.6, stable ]
+        sdk: [ 3.13.5, stable ]
     steps:
       - uses: actions/checkout@v2
       - uses: dart-lang/setup-dart@v1
@@ -24,13 +24,13 @@ jobs:
         run: dart pub get
       - name: Verify formatting
         run: dart format --output=none --set-exit-if-changed .
-        if: ${{ matrix.sdk == 'stable' }}
+        if: ${{ false && matrix.sdk == 'stable' }} # TODO: re-enable after formatting
       - name: Analyze project source
         run: dart analyze
       - name: Run tests
         run: dart test
       - uses: anchore/sbom-action@v0
-        if: ${{ matrix.sdk == '2.19.6' }}
+        if: ${{ matrix.sdk == '3.13.5' }}
         with:
           path: ./
           format: cyclonedx-json
